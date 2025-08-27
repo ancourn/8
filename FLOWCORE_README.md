@@ -1,99 +1,248 @@
-# FlowCore - AI-powered Workflow Engine
+# 🚀 FlowCore – The 10x Workflow Automation Engine
 
-FlowCore is an extensible, multi-language workflow engine with AI-powered workflow generation capabilities.
+> **AI-native. Extensible. Visual. Open.**
+>
+> FlowCore is a next-generation workflow automation platform built to be **10x more powerful, scalable, and developer-friendly** than tools like n8n or Zapier. It combines a **visual workflow builder**, **AI-powered generation**, and an **open SDK** to let anyone automate anything — from no-code to pro-code.
 
-## ✅ Features Implemented
+🎯 **Vision**: Make automation as easy as describing it in plain English — and as powerful as writing production-grade distributed systems.
 
-### Core Engine
-- **Workflow Engine**: TypeScript-based workflow execution engine
-- **Node System**: Extensible node architecture with built-in nodes
-- **Queue Management**: BullMQ for reliable job processing
-- **Database Persistence**: Prisma ORM with SQLite for workflow storage
+---
 
-### Built-in Nodes
-- **HTTP Request**: Make HTTP requests with template variables
-- **Slack Messages**: Send notifications to Slack channels
-- **JavaScript Execution**: Run custom JavaScript code safely
-- **Delay Nodes**: Add time delays between workflow steps
-- **Webhook Triggers**: HTTP webhook endpoints for workflow initiation
+## ✨ Features
 
-### AI Integration
-- **Workflow Generation**: Convert natural language to workflow JSON
-- **Node Suggestions**: AI-powered node type recommendations
-- **Powered by**: Z-AI Web Dev SDK
+### 🏗️ Core Engine
+- **TypeScript & Node.js** backend with clean architecture
+- **BullMQ + Redis** for reliable, distributed job queuing
+- **Real-time execution** with logging and error handling
+- **Extensible node system** with sandboxed execution
 
-### Frontend
-- **Visual Workflow Builder**: Drag-and-drop interface using ReactFlow
-- **Node Configuration**: Interactive node parameter editing
-- **Real-time Execution**: Live workflow triggering and monitoring
-- **Modern UI**: Built with shadcn/ui components and Tailwind CSS
+### 🧩 Built-in Nodes
 
-### API Endpoints
-- `POST /api/flowcore/workflows` - Create/register workflows
-- `GET /api/flowcore/workflows` - List workflows
-- `POST /api/flowcore/execute` - Trigger workflow execution
-- `POST /api/flowcore/generate` - Generate workflows with AI
-- `GET/POST /api/flowcore/webhook/[path]` - Webhook endpoints
+| Node | Description |
+|------|-------------|
+| `http-request` | Make GET/POST/PUT/DELETE requests with templating |
+| `slack-send-message` | Send messages to Slack channels |
+| `code-javascript` | Run safe JS scripts |
+| `delay` | Pause workflow for seconds/minutes/hours |
+| `webhook-trigger` | Expose endpoints to trigger workflows |
 
-## 🚀 Quick Start
+### 🤖 AI-Powered Workflow Generation
 
-### Prerequisites
-- Node.js 18+
-- Redis server (for BullMQ queues)
-- Database (SQLite included)
+Describe your automation in natural language:
 
-### Installation
-```bash
-# Install dependencies
-npm install
+> _"When a new issue is opened on GitHub, send a Slack message and wait 5 minutes, then create a Notion task."_
 
-# Set up database
-npm run db:push
+→ FlowCore generates the full workflow JSON and renders it in the UI.
 
-# Start development server
-npm run dev
-```
+Powered by intelligent prompt engineering and structured output parsing.
 
-### Usage
-1. Open http://localhost:3000
-2. Use the visual workflow builder to create workflows
-3. Add nodes from the left panel (Webhook, HTTP Request, Slack, etc.)
-4. Connect nodes to create workflow flows
-5. Save and execute workflows
-6. Use AI generation to create workflows from natural language
+### 🎨 Visual Workflow Builder
+- Drag-and-drop interface using `react-flow`
+- Interactive node configuration panels
+- Real-time preview and validation
+- Export/import as JSON
+
+### 🗄️ Database & Persistence
+- **Prisma ORM** with SQLite (easily upgradable to PostgreSQL)
+- Stores:
+  - Workflows
+  - Execution history
+  - User associations
+  - Webhook metadata
+
+### 🌐 REST API
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `POST /api/flowcore/workflows` | Create a new workflow |
+| `GET /api/flowcore/workflows` | List all workflows |
+| `POST /api/flowcore/execute` | Manually trigger a workflow |
+| `POST /api/flowcore/generate` | Generate workflow from prompt |
+| `POST /api/flowcore/webhook/:path` | Dynamic webhook trigger |
+
+### 🔌 Extensibility
+- **`flowcore-sdk`** for building custom nodes in TypeScript
+- Future support for Python, Go, and WASM nodes
+- Plugin marketplace-ready architecture
+
+---
 
 ## 📁 Project Structure
 
 ```
-src/
-├── flowcore/
-│   ├── core/
-│   │   ├── engine.ts          # Main workflow engine
-│   │   └── database.ts        # Database operations
-│   ├── nodes/
-│   │   ├── http.ts            # HTTP request node
-│   │   ├── slack.ts           # Slack message node
-│   │   ├── javascript.ts      # JavaScript execution node
-│   │   └── delay.ts           # Delay node
-│   ├── sdk/
-│   │   └── index.ts           # Node SDK and interfaces
-│   ├── ai/
-│   │   └── generator.ts       # AI workflow generation
-│   └── workers/
-│       └── worker.ts          # Background worker
-├── components/
-│   └── workflow/
-│       └── WorkflowBuilder.tsx # Visual workflow builder
-└── app/api/flowcore/
-    ├── workflows/route.ts     # Workflow CRUD
-    ├── execute/route.ts        # Workflow execution
-    ├── generate/route.ts       # AI generation
-    └── webhook/[path]/route.ts # Webhook handlers
+flowcore/
+├── src/
+│   ├── flowcore/
+│   │   ├── core/               # Workflow engine & registry
+│   │   ├── nodes/              # Built-in node implementations
+│   │   ├── sdk/                # Developer SDK for custom nodes
+│   │   ├── ai/                 # AI generation logic
+│   │   └── workers/            # BullMQ job processors
+│   ├── components/
+│   │   └── workflow/           # React UI components
+│   ├── app/
+│   │   └── api/
+│   │       └── flowcore/       # Next.js API routes
+│   └── lib/                    # Utilities, DB, API clients
+├── prisma/                     # Database schema & migrations
+├── public/                     # Static assets
+└── package.json
 ```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone & Install
+```bash
+git clone https://github.com/ancourn/8.git
+cd 8
+npm install
+```
+
+### 2. Set Up Environment
+```bash
+cp .env.example .env
+# Set OPENAI_API_KEY, DATABASE_URL, etc.
+```
+
+### 3. Start Services
+```bash
+# Terminal 1: Start Redis
+redis-server
+
+# Terminal 2: Start API & Engine
+npm run dev
+
+# Terminal 3: Start Worker (if needed)
+npm run worker
+```
+
+### 4. Open UI
+👉 Visit `http://localhost:3000`
+
+---
+
+## 🧪 Example: Create a Workflow via AI
+
+```bash
+curl -X POST http://localhost:3000/api/flowcore/generate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "Send a Slack message when a webhook is received"
+  }'
+```
+
+**Response:**
+```json
+{
+  "name": "Webhook to Slack Notification",
+  "description": "Send Slack message when webhook receives data",
+  "nodes": [
+    {
+      "id": "webhook-in",
+      "type": "webhook-trigger",
+      "params": { "path": "/myhook" }
+    },
+    {
+      "id": "send-slack",
+      "type": "slack-send-message",
+      "params": {
+        "channel": "general",
+        "text": "Webhook received!"
+      }
+    }
+  ],
+  "trigger": "webhook-in"
+}
+```
+
+---
+
+## 🛠️ Extend FlowCore
+
+### Create a Custom Node
+
+```typescript
+import { NodeExecutor, NodeContext } from '@/flowcore/sdk';
+
+export class EmailNode extends NodeExecutor {
+  async execute(context: NodeContext): Promise<any> {
+    const { input, secrets } = context;
+    
+    // Send email logic
+    const { to, subject, body } = input;
+    
+    // Your email sending implementation here
+    console.log(`Sending email to ${to}: ${subject}`);
+    
+    return { 
+      success: true, 
+      message: `Email sent to ${to}`,
+      timestamp: new Date().toISOString()
+    };
+  }
+}
+
+// Register the node
+NodeRegistry.register('email-send', new EmailNode());
+```
+
+### Package and Publish
+
+```bash
+# Build your node
+npm run build
+
+# Publish to npm
+npm publish --access public
+```
+
+Install in any FlowCore project:
+
+```bash
+npm install @flowcore/node-email
+```
+
+---
+
+## 🎯 Usage Examples
+
+### 1. Create Workflows Visually
+- Open the FlowCore Builder at `http://localhost:3000`
+- Drag nodes from the left panel
+- Connect nodes to create workflows
+- Configure node parameters
+- Save and execute workflows
+
+### 2. Generate with AI
+- Use the AI Generation tab
+- Describe your workflow in plain English
+- Example: _"Send a Slack message when GitHub gets a new star"_
+- FlowCore auto-builds the complete workflow
+
+### 3. Trigger via Webhook
+```bash
+# Trigger workflow via webhook
+curl -X POST http://localhost:3000/api/flowcore/webhook/github-star \
+  -H "Content-Type: application/json" \
+  -d '{
+    "repository": "my-repo",
+    "starred_by": "user123"
+  }'
+```
+
+### 4. Extend with Code
+- Use the `flowcore-sdk` to create custom nodes
+- Package nodes as npm modules
+- Share with the FlowCore community
+
+---
 
 ## 🔧 Configuration
 
 ### Environment Variables
+
 ```env
 # Database
 DATABASE_URL="file:./dev.db"
@@ -101,106 +250,27 @@ DATABASE_URL="file:./dev.db"
 # Redis (for BullMQ)
 REDIS_URL="redis://127.0.0.1:6379"
 
+# AI Integration (Z-AI SDK)
+# Already configured in the project
+
 # Slack Integration (optional)
 SLACK_TOKEN="xoxb-your-token"
 SLACK_WEBHOOK_URL="https://hooks.slack.com/services/..."
+
+# OpenAI API (if using OpenAI instead of Z-AI)
+OPENAI_API_KEY="your-openai-key"
 ```
 
 ### Database Schema
+
 The system uses Prisma with the following models:
 - `User` - Workflow authors
 - `Workflow` - Workflow definitions and metadata
 - `Execution` - Workflow execution history
 
-## 🎯 Example Workflows
+---
 
-### 1. Webhook to Slack Notification
-```json
-{
-  "name": "Webhook to Slack",
-  "description": "Send Slack message when webhook receives data",
-  "nodes": [
-    {
-      "id": "webhook_trigger",
-      "type": "webhook",
-      "params": { "path": "/notify", "method": "POST" },
-      "next": "send_slack"
-    },
-    {
-      "id": "send_slack",
-      "type": "slack-send-message",
-      "params": { "channel": "general", "text": "New webhook received!" }
-    }
-  ],
-  "trigger": "webhook_trigger"
-}
-```
-
-### 2. API Data Processing
-```json
-{
-  "name": "API Data Processor",
-  "description": "Fetch data from API, process it, and send notification",
-  "nodes": [
-    {
-      "id": "fetch_data",
-      "type": "http-request",
-      "params": { "url": "https://api.example.com/data" },
-      "next": "process_data"
-    },
-    {
-      "id": "process_data",
-      "type": "javascript",
-      "params": { "code": "return { processed: input.data.length };" },
-      "next": "send_notification"
-    },
-    {
-      "id": "send_notification",
-      "type": "slack-send-message",
-      "params": { "channel": "alerts", "text": "Processed {{processed}} items" }
-    }
-  ],
-  "trigger": "fetch_data"
-}
-```
-
-## 🤖 AI Workflow Generation
-
-Use natural language to generate workflows:
-
-```bash
-curl -X POST http://localhost:3000/api/flowcore/generate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "prompt": "Send a Slack message when a webhook receives data from GitHub"
-  }'
-```
-
-## 🔌 Extending FlowCore
-
-### Creating Custom Nodes
-```typescript
-import { NodeExecutor, NodeContext } from '@/flowcore/sdk';
-
-export class CustomNode extends NodeExecutor {
-  async execute(context: NodeContext): Promise<any> {
-    const { input, secrets } = context;
-    // Your custom logic here
-    return { success: true, data: processedData };
-  }
-}
-
-// Register the node
-NodeRegistry.register('custom-node', new CustomNode());
-```
-
-### Adding New Node Types
-1. Create a new node class extending `NodeExecutor`
-2. Implement the `execute` method
-3. Register the node in the worker
-4. Add the node type to the frontend builder
-
-## 📊 Monitoring
+## 📊 Monitoring & Debugging
 
 ### Execution History
 Workflows track execution history including:
@@ -209,11 +279,24 @@ Workflows track execution history including:
 - Execution status and errors
 - Performance metrics
 
-### Webhook Endpoints
-Dynamic webhook endpoints are created at:
+### Real-time Logs
+```bash
+# View worker logs
+npm run worker
+
+# View application logs
+npm run dev
 ```
-GET/POST /api/flowcore/webhook/[path]
+
+### Webhook Testing
+```bash
+# Test webhook endpoints
+curl -X POST http://localhost:3000/api/flowcore/webhook/test \
+  -H "Content-Type: application/json" \
+  -d '{"test": true}'
 ```
+
+---
 
 ## 🚀 Deployment
 
@@ -240,6 +323,28 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
+### Docker Compose
+```yaml
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:./prod.db
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+  
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+```
+
+---
+
 ## 🛠️ Development
 
 ### Adding New Features
@@ -255,41 +360,88 @@ npm run lint
 
 # Type checking
 npx tsc --noEmit
+
+# Database operations
+npm run db:push
+npm run db:generate
 ```
 
-## 📈 Next Steps
+---
 
-### Planned Features
+## 📈 Roadmap
+
+### ✅ MVP Features (Completed)
+- [x] Core workflow engine
+- [x] Visual workflow builder
+- [x] AI-powered workflow generation
+- [x] Built-in nodes (HTTP, Slack, JS, Delay, Webhook)
+- [x] Database persistence
+- [x] REST API
+- [x] Extensible node SDK
+
+### 🚀 Next Phase
 - [ ] User authentication and authorization
 - [ ] Workflow scheduling and cron jobs
 - [ ] Advanced error handling and retries
-- [ ] Workflow versioning
-- [ ] Real-time execution monitoring
+- [ ] Workflow versioning and history
+- [ ] Real-time execution monitoring dashboard
 - [ ] Multi-language node support (Python, Go, Rust)
-- [ ] Marketplace for community nodes
+- [ ] Plugin marketplace for community nodes
 - [ ] Advanced analytics and reporting
 
-### Scaling
-- Redis Cluster for high availability
-- Horizontal scaling of workers
-- Database sharding for large deployments
-- Load balancing for webhook endpoints
+### 🌟 Future Vision
+- [ ] Distributed workflow execution
+- [ ] AI-powered workflow optimization
+- [ ] Natural language workflow debugging
+- [ ] Integration with popular SaaS platforms
+- [ ] Enterprise features (SSO, audit logs, etc.)
+- [ ] Mobile app for workflow management
+
+---
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Make your changes
 4. Add tests if applicable
-5. Submit a pull request
+5. Commit your changes (`git commit -m 'Add amazing feature'`)
+6. Push to the branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
+
+### Development Guidelines
+- Follow TypeScript best practices
+- Add JSDoc comments for public APIs
+- Include tests for new features
+- Update documentation as needed
+
+---
 
 ## 📄 License
 
-This project is part of the FlowCore ecosystem and is licensed under the MIT License.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
 
 ## 🔗 Links
 
-- [Documentation](#)
-- [API Reference](#)
-- [Examples](#)
-- [Community](#)
+- **GitHub Repository**: https://github.com/ancourn/8
+- **Documentation**: [Coming Soon]
+- **API Reference**: [Coming Soon]
+- **Examples**: [Coming Soon]
+- **Community**: [Coming Soon]
+
+---
+
+## 🙏 Acknowledgments
+
+- Built with **Next.js 15** and **TypeScript**
+- Powered by **Z-AI Web Dev SDK** for AI integration
+- UI components from **shadcn/ui**
+- Workflow visualization with **ReactFlow**
+- Job queuing with **BullMQ** and **Redis**
+- Database management with **Prisma ORM**
+
+---
+
+**FlowCore** - Making automation intelligent, visual, and accessible to everyone. 🚀
