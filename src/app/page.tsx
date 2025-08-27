@@ -1,13 +1,56 @@
+'use client';
+
+import { useState } from 'react';
+import { WorkflowBuilder } from '@/components/workflow/WorkflowBuilder';
+import { Engine } from '@/flowcore/core/engine';
+import { WorkflowGenerator } from '@/flowcore/ai/generator';
+import { toast } from 'sonner';
+
 export default function Home() {
+  const [workflows, setWorkflows] = useState<any[]>([]);
+
+  const handleSaveWorkflow = (workflow: any) => {
+    try {
+      Engine.register(workflow);
+      setWorkflows(prev => [...prev, workflow]);
+      toast.success('Workflow saved successfully!');
+    } catch (error) {
+      toast.error('Failed to save workflow');
+    }
+  };
+
+  const handleExecuteWorkflow = (workflowId: string) => {
+    try {
+      Engine.trigger(workflowId, { timestamp: new Date().toISOString() });
+      toast.success('Workflow execution started!');
+    } catch (error) {
+      toast.error('Failed to execute workflow');
+    }
+  };
+
+  const handleGenerateWithAI = async (prompt: string) => {
+    try {
+      const generatedWorkflow = await WorkflowGenerator.generateWorkflow(prompt);
+      toast.success('Workflow generated successfully!');
+      
+      // Here you would typically update the UI with the generated workflow
+      console.log('Generated workflow:', generatedWorkflow);
+      
+      // For now, let's register it
+      Engine.register(generatedWorkflow);
+      setWorkflows(prev => [...prev, generatedWorkflow]);
+    } catch (error) {
+      toast.error('Failed to generate workflow');
+    }
+  };
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen gap-8 p-4">
-      <div className="relative w-24 h-24 md:w-32 md:h-32">
-        <img
-          src="/logo.svg"
-          alt="Z.ai Logo"
-          className="w-full h-full object-contain"
-        />
-      </div>
+    <div className="h-screen">
+      <WorkflowBuilder
+        onSave={handleSaveWorkflow}
+        onExecute={handleExecuteWorkflow}
+        onGenerate={handleGenerateWithAI}
+      />
     </div>
-  )
+  );
 }
