@@ -1,9 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { initializeFlowCore, Engine, WorkflowDB } from '@/lib/flowcore-server';
 import { WorkflowGenerator } from '@/flowcore/ai/generator';
-import { Engine } from '@/flowcore/core/engine';
+
+// Initialize FlowCore on first request
+let initialized = false;
+async function ensureInitialized() {
+  if (!initialized) {
+    await initializeFlowCore();
+    initialized = true;
+  }
+}
 
 export async function POST(request: NextRequest) {
   try {
+    await ensureInitialized();
+    
     const { prompt } = await request.json();
     
     if (!prompt) {

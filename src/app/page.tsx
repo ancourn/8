@@ -2,27 +2,48 @@
 
 import { useState } from 'react';
 import { WorkflowBuilder } from '@/components/workflow/WorkflowBuilder';
-import { Engine } from '@/flowcore/core/engine';
-import { WorkflowGenerator } from '@/flowcore/ai/generator';
 import { toast } from 'sonner';
 
 export default function Home() {
   const [workflows, setWorkflows] = useState<any[]>([]);
 
-  const handleSaveWorkflow = (workflow: any) => {
+  const handleSaveWorkflow = async (workflow: any) => {
     try {
-      Engine.register(workflow);
-      setWorkflows(prev => [...prev, workflow]);
-      toast.success('Workflow saved successfully!');
+      const response = await fetch('/api/flowcore/workflows', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(workflow),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        setWorkflows(prev => [...prev, result.workflow]);
+        toast.success('Workflow saved successfully!');
+      } else {
+        toast.error('Failed to save workflow');
+      }
     } catch (error) {
       toast.error('Failed to save workflow');
     }
   };
 
-  const handleExecuteWorkflow = (workflowId: string) => {
+  const handleExecuteWorkflow = async (workflowId: string) => {
     try {
-      Engine.trigger(workflowId, { timestamp: new Date().toISOString() });
-      toast.success('Workflow execution started!');
+      const response = await fetch('/api/flowcore/execute', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ workflowId, data: { timestamp: new Date().toISOString() } }),
+      });
+
+      if (response.ok) {
+        toast.success('Workflow execution started!');
+      } else {
+        toast.error('Failed to execute workflow');
+      }
     } catch (error) {
       toast.error('Failed to execute workflow');
     }
@@ -30,15 +51,23 @@ export default function Home() {
 
   const handleGenerateWithAI = async (prompt: string) => {
     try {
-      const generatedWorkflow = await WorkflowGenerator.generateWorkflow(prompt);
-      toast.success('Workflow generated successfully!');
-      
-      // Here you would typically update the UI with the generated workflow
-      console.log('Generated workflow:', generatedWorkflow);
-      
-      // For now, let's register it
-      Engine.register(generatedWorkflow);
-      setWorkflows(prev => [...prev, generatedWorkflow]);
+      const response = await fetch('/api/flowcore/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        toast.success('Workflow generated successfully!');
+        
+        // Save the generated workflow
+        await handleSaveWorkflow(result.workflow);
+      } else {
+        toast.error('Failed to generate workflow');
+      }
     } catch (error) {
       toast.error('Failed to generate workflow');
     }

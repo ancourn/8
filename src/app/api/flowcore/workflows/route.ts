@@ -1,9 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { Engine } from '@/flowcore/core/engine';
-import { WorkflowDB } from '@/flowcore/core/database';
+import { initializeFlowCore, Engine, WorkflowDB } from '@/lib/flowcore-server';
+
+// Initialize FlowCore on first request
+let initialized = false;
+async function ensureInitialized() {
+  if (!initialized) {
+    await initializeFlowCore();
+    initialized = true;
+  }
+}
 
 export async function GET(request: NextRequest) {
   try {
+    await ensureInitialized();
+    
     const { searchParams } = new URL(request.url);
     const authorId = searchParams.get('authorId');
     
@@ -26,6 +36,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    await ensureInitialized();
+    
     const workflow = await request.json();
     
     // Validate workflow structure

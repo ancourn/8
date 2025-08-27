@@ -1,11 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { Engine } from '@/flowcore/core/engine';
+import { initializeFlowCore, Engine } from '@/lib/flowcore-server';
+
+// Initialize FlowCore on first request
+let initialized = false;
+async function ensureInitialized() {
+  if (!initialized) {
+    await initializeFlowCore();
+    initialized = true;
+  }
+}
 
 export async function POST(
   request: NextRequest,
   { params }: { params: { path: string } }
 ) {
   try {
+    await ensureInitialized();
+    
     const path = params.path;
     const data = await request.json();
     
@@ -52,6 +63,8 @@ export async function GET(
   { params }: { params: { path: string } }
 ) {
   try {
+    await ensureInitialized();
+    
     const path = params.path;
     const { searchParams } = new URL(request.url);
     const data = Object.fromEntries(searchParams);
